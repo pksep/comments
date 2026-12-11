@@ -41,7 +41,7 @@ services:
 
   comments:
     build: .
-    command: ./server
+    command: ./comments_server
     environment:
       - DATABASE_URL=postgres://postgres:5513@postgres:5432/comments_db?sslmode=disable
       - PORT=5001
