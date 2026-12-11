@@ -18,6 +18,8 @@ RUN CGO_ENABLED=0 GOOS=linux go build -o /app/comments_server ./cmd/server
 
 # --- Stage 2: Runtime ---
 FROM alpine:latest
+ARG ERP_GIT_REVISION
+LABEL org.opencontainers.image.source="https://github.com/pksep/comments" org.opencontainers.image.revision="$ERP_GIT_REVISION"
 RUN apk --no-cache add ca-certificates
 
 WORKDIR /app
